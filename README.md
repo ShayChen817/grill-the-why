@@ -10,11 +10,12 @@ A feature used to take several people several days. Much of that was meetings an
 
 Now an agent writes it in minutes. The code got faster, and the thinking got dropped. What's left happens in one head, while the agent is already running and new ideas keep pulling you sideways.
 
-This skill puts the thinking back in four places:
+This skill puts the thinking back in five places:
 
+- **Direction first.** Most of the questions go here. A wrong detail costs an hour. A wrong direction costs everything built on it.
 - **Before the build.** Goal, approach, risk, finish line. One sentence each, in your words.
 - **Around the edges.** Seven questions that find what nobody pictured, then a cut to the three that matter.
-- **While it runs.** A new idea gets parked, unless it proves the goal wrong. Then you stop.
+- **While it runs.** A new idea gets parked, unless it proves the goal wrong. Then you stop. If you've gone too deep, it asks whether you'd still start down this path today.
 - **After each round.** Test, delete the slop, reuse what exists. Refactor on the third copy. Write a rule on the second mistake.
 
 ## Install
