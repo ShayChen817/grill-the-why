@@ -4,7 +4,19 @@
 
 [中文说明](README.zh-CN.md)
 
-Give it a plan, an opinion or a chat log. It picks out the claims that won't hold, says why, then asks you one question at a time until the goal, the scope and the finish line are concrete.
+## Why
+
+A feature used to take several people several days. Much of that was meetings and waiting, and that's where someone asked *why this, why not the other one, how will we know it works?*
+
+Now an agent writes it in minutes. The code got faster, and the thinking got dropped. What's left happens in one head, while the agent is already running and new ideas keep pulling you sideways.
+
+This skill puts the thinking back in three places:
+
+- **Before the build.** Goal, approach, risk, finish line. One sentence each, in your words.
+- **While it runs.** A new idea gets parked, unless it proves the goal wrong. Then you stop.
+- **After each round.** Test, delete the slop, reuse what exists. Refactor on the third copy. Write a rule on the second mistake.
+
+## Install
 
 ```bash
 npx skills add ShayChen817/grill-the-why
@@ -14,13 +26,15 @@ Or copy `skills/grill-the-why` into `~/.claude/skills/`, or wherever your agent 
 
 ## What it does
 
+Give it a plan, an opinion or a chat log. It picks out the claims that won't hold, says why, then asks one question at a time until they do.
+
 > **You:** Testing matters most. And AI does in five minutes what took a team days.
 >
 > **It:** Wrong order on the first one. If the direction is wrong, a green test suite is still wasted work. The second is exaggerated. Writing code got faster. Alignment and review didn't, so the bottleneck moved into your head. First question: who needs this, and what happens if nobody builds it?
 
 *An illustration of the style. Your model will word it differently.*
 
-- **It stops you before you build.** Goal, approach, risk, finish line, one sentence each. A sentence you can't write is your next piece of work.
+- **It stops you before you build.** A sentence you can't write is your next piece of work.
 - **It's sharp.** "Three days of code, to find out whether they like the layout?"
 - **You answer first.** It holds back its own answer until you've tried.
 - **It has to be fair.** No invented objections. If your plan is sound, it says so and stops.
