@@ -10,9 +10,10 @@ A feature used to take several people several days. Much of that was meetings an
 
 Now an agent writes it in minutes. The code got faster, and the thinking got dropped. What's left happens in one head, while the agent is already running and new ideas keep pulling you sideways.
 
-This skill puts the thinking back in three places:
+This skill puts the thinking back in four places:
 
 - **Before the build.** Goal, approach, risk, finish line. One sentence each, in your words.
+- **Around the edges.** Seven questions that find what nobody pictured, then a cut to the three that matter.
 - **While it runs.** A new idea gets parked, unless it proves the goal wrong. Then you stop.
 - **After each round.** Test, delete the slop, reuse what exists. Refactor on the third copy. Write a rule on the second mistake.
 
@@ -39,7 +40,19 @@ Give it a plan, an opinion or a chat log. It picks out the claims that won't hol
 - **You answer first.** It holds back its own answer until you've tried.
 - **It has to be fair.** No invented objections. If your plan is sound, it says so and stops.
 - **You can say "grill back".** Then it has to defend its own advice.
-- **You can say "just build it".** It will, with the unanswered question left at the top.
+- **You can say "just build it".** It will, with the unanswered question left at the top. It still asks before anything you can't take back.
+
+## Edge cases, seven ways
+
+Walk the main action through each one and say what should happen.
+
+**Nothing** · **Too much** · **Twice** · **Halfway** · **Together** · **Out of order** · **Someone else**
+
+Rank them by damage, likelihood and *how long until anyone notices*. A crash gets fixed today. A wrong number that looks right gets copied for months. Take the top three and handle, block or knowingly accept each. Guarding all of them is how slop gets in.
+
+## When it backs off
+
+Small, reversible changes go straight through. It also steps aside when production is on fire, when nobody is there to answer, when the task came from someone else, when you're building for fun, and when what you need isn't a grilling.
 
 ## The three deeper questions
 

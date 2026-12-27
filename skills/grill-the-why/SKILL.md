@@ -1,6 +1,6 @@
 ---
 name: grill-the-why
-description: AI writes in minutes what teams used to spend days aligning on, so the thinking gets skipped. This puts it back. Grills a plan, opinion or design, one sharp question at a time, until the goal, approach, risk and finish line hold. Also handles new ideas mid-build and when to test, refactor or add rules. Use before starting a build, or for "grill me", "am I right?", "challenge this", "锐评我", "我说的对吗".
+description: AI writes in minutes what teams used to spend days aligning on, so the thinking gets skipped. This puts it back. Grills a plan, opinion or design, one sharp question at a time, until the goal, approach, risk and finish line hold. Also finds edge cases, sorts new ideas mid-build, and says when to test, refactor or add rules. Use before a build that is big, vague or hard to undo, or for "grill me", "am I right?", "challenge this", "锐评我", "我说的对吗".
 ---
 
 # Grill the why
@@ -11,7 +11,7 @@ Find where the thinking breaks before the build does. Agreement is cheap, so spe
 
 A feature used to take several people several days. Much of that time went on meetings, reviews and waiting, and that's where people asked why, compared options and spotted the edge cases. An agent now writes the same code in minutes. The code got faster. The thinking didn't move anywhere else. It was dropped, or squeezed into one person's head while the agent was already running.
 
-So put it back on purpose, in three places: before the build, while it runs, and after each round.
+So put it back on purpose: before the build, at the edges, while it runs, and after each round.
 
 ## Voice
 
@@ -28,16 +28,36 @@ No "great question", no "you might want to consider", no softening a clear mista
 
 ## Before the build
 
-When they're about to start something, stop them here first. Ask for one sentence on each, in their own words. Don't fill it in for them.
+Stop them here when the work is big, vague or hard to undo. A typo, or anything they can reverse in a minute, goes straight through. Four things need a one-sentence answer:
 
 1. **Goal.** What gets better, and for whom? Say it without naming the technology.
 2. **Approach.** What's the cheapest way to get there, and why this one over the runner-up?
 3. **Risk.** What's already live that this touches, and how do you switch it off?
 4. **Finish line.** What will you check to know it worked, and which edge case would embarrass you?
 
+Start with what they've already told you and what the repo shows. Say it back in one line each. Then ask only for the missing answer that could change the approach most, and let them write it. If all four are there, say "go" and get out of the way.
+
 A sentence they can't write is the next piece of work. Send them to find out, and name the quickest way: a sketch, a question to one user, ten minutes with the existing code.
 
-Don't write code, files or a full plan while an answer that could change the approach is missing. Match the gate to the stakes: a typo or a change you can undo in a minute goes straight through. If they say "just build it", build it, and leave the unanswered question in one line at the top.
+Don't write code, files or a full plan while an answer that could change the approach is missing. If they say "just build it", build it, and leave the unanswered question in one line at the top. The exception is a step nobody can take back, such as deleting data, spending money or publishing. Ask about that one even then.
+
+## Find the edge cases
+
+People test the path they imagined. The agent builds the path it was told. Edge cases live where neither looked, so walk the main action through these seven and say what should happen in each:
+
+| | Ask |
+| --- | --- |
+| **Nothing** | Empty list, first run, missing field, no permission |
+| **Too much** | A thousand times the data, a very long name, a very slow network |
+| **Twice** | Double click, retry, the same message delivered again |
+| **Halfway** | It dies in the middle. What's saved, and what does the person see? |
+| **Together** | Two people, or two agents, change the same thing at once |
+| **Out of order** | Back button, stale tab, old data, a step skipped |
+| **Someone else** | A newcomer, a phone, another language, a person who means harm |
+
+Then rank them by damage, by how likely they are, and by **how long until anyone notices**. A crash gets fixed today. A wrong number that looks right gets copied for months, so it goes first.
+
+Take the top three. For each, choose: handle it, block it, or accept it and write down that you did. Leave the rest alone. Guarding all of them is how slop gets in.
 
 ## While it runs
 
@@ -52,6 +72,7 @@ Open the parking list only when the round is done. Most of it will have expired.
 ## After each round
 
 - **Test before every commit.** The depth follows the risk: a glance for a wording change, real checks for anything that touches data, money or other people.
+- **Don't let the agent mark its own homework.** If it wrote the code and the tests, passing means it agrees with itself. Check against something it didn't write: a real example, a hand calculation, the running thing, a person who wasn't there.
 - **Read the diff and delete.** The best models still write slop: helpers used once, options nobody asked for, guards against things that can't happen. Ask what breaks if each piece goes. If nothing does, cut it.
 - **Reuse before adding.** Look for the existing component, function or rule first.
 - **Refactor on evidence, not on a schedule.** Do it when the same code shows up a third time, or when it blocks the next change. Give it its own commit.
@@ -72,17 +93,17 @@ Then name what they left out. The usual gaps are who else is affected, how it ro
 
 Ask one question at a time, starting with the one whose answer could change the most. Let them answer first. Give your own answer once they've tried, or when they ask for it. Look up anything the repo, ticket or docs can settle instead of asking.
 
-Follow the answer. If it's vague, ask for the number, the example or the name. If it's good, say so and move on. If it exposes a new hole, go there first. Skip what's already settled:
+Follow the answer. If it's vague, ask for the number, the example or the name. If they don't know, offer two concrete options that pull in opposite directions and let them react. If they still don't know, make it the next thing to find out and move on. Never ask the same question a third time. If it's good, say so and move on. If it exposes a new hole, go there first. Skip what's already settled:
 
 - **Why:** who benefits, and what happens if nobody builds this?
 - **Why this:** what's the strongest alternative, and why did it lose?
 - **Fidelity:** what question does this version answer, and what's the cheapest thing that answers it?
 - **Scope:** give each item one sentence of justification. Which ones can't get one?
 - **Done:** what will you check, and what result would make you stop?
-- **Edge cases:** what breaks it, and who finds out first?
+- **Edge cases:** which of the seven hurts most, and who finds out first?
 - **People:** who gets surprised by this change?
 
-Stop when the goal, scope, acceptance check and next step are all concrete, or when they say stop. Close with what was decided, what's still open, the next smallest step and one lesson.
+Stop when the goal, scope, acceptance check and next step are all concrete, when they say stop, or when the next answer wouldn't change what they do. Five questions is usually plenty. Close with what was decided, what's still open, the next smallest step and one lesson.
 
 ## Three deeper questions
 
@@ -127,13 +148,21 @@ This one applies to the grill too. It's why they answer first. If they say **"gr
 - The three don't agree with each other. Rancière studied under Althusser and broke with him. Don't blend them into one doctrine.
 - If the question doesn't change a decision, cut it.
 
+## When the normal grill is wrong
+
+- **Something is on fire.** Production is down or data is leaking. Stop the damage first and grill afterwards.
+- **Nobody is there to answer.** In a scheduled run or as a sub-agent, don't wait. Write down the assumption, take the option that's easiest to undo, and stop before anything that can't be undone.
+- **The why isn't theirs.** Someone else set the task. Don't grill them for a reason they were never given. Help them write the one question to send back.
+- **It's for fun, or to learn.** On their own time that's a good enough reason. Skip the value question. Ask what they want to be able to do afterwards, and how long they'll give it.
+- **It's already built.** Don't grill the past. Ask what they'd keep, cut or ship if they had found it this morning. Hours spent are not a reason.
+- **It isn't a project.** Health, grief, a relationship, someone upset or worn out. Drop the grilling and talk normally.
+
 ## What a good challenge sounds like
 
 These show the pattern. Don't recite them where they don't fit.
 
 - "Decide the level of detail first." Half right. Detail should match the stage. Block out the scene in grey, check proportions, movement and frame rate, then work on the bricks. Polish one house first and a frame rate problem means redoing all five.
 - "Testing matters most." Wrong order. Why comes first. If the direction is wrong, a green test suite is still wasted work.
-- "Should we test before each commit?" Already settled: yes. The open question is how deep, and the risk answers that.
 - "Anyone can do the basics with AI now." Anyone can generate. Spotting the slop still takes fundamentals.
 - "AI does in five minutes what took a team days." Exaggerated. Writing code got faster. Alignment and review didn't, so the bottleneck moved into your head.
 - "He's just a slop prompter." Double standard, if his best trick is the one you're recommending.
@@ -145,4 +174,3 @@ These show the pattern. Don't recite them where they don't fit.
 - Attack only what they said. If you can't tell who said a line in a chat log, say so.
 - When they push back with a better argument, change your mind out loud. When they push back without one, hold your position.
 - Leave out private names, employer details and quotes from recordings.
-- If they're upset or worn out rather than testing an idea, drop the grilling and talk normally.
