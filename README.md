@@ -13,10 +13,10 @@ Now an agent writes it in minutes. The code got faster, and the thinking got dro
 This skill puts the thinking back in five places:
 
 - **Direction first.** Most of the questions go here. A wrong detail costs an hour. A wrong direction costs everything built on it.
-- **Before the build.** Goal, approach, risk, finish line. One sentence each, in your words.
+- **Before the build.** Goal, approach, risk, finish line. One sentence each, in your words. It looks for something to reuse before anything gets written.
 - **Around the edges.** Seven questions that find what nobody pictured, then a cut to the three that matter.
 - **While it runs.** A new idea gets parked, unless it proves the goal wrong. Then you stop. If you've gone too deep, it asks whether you'd still start down this path today.
-- **After each round.** Test, delete the slop, reuse what exists. Refactor on the third copy. Write a rule on the second mistake.
+- **After each round.** Test, delete the slop, remove the twins. Refactor on the third copy. Write a rule on the second mistake.
 
 ## Install
 

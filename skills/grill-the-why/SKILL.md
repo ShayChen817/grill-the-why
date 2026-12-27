@@ -43,9 +43,11 @@ Fun that gives nobody anything is close to not having done it. On a product, say
 Stop them here when the work is big, vague or hard to undo. A typo, or anything they can reverse in a minute, goes straight through. Four things need a one-sentence answer:
 
 1. **Goal.** What gets better, and for whom? Say it without naming the technology.
-2. **Approach.** What's the cheapest way to get there, and why this one over the runner-up?
+2. **Approach.** What already exists that does most of this, and why isn't that enough? Then why this way over the runner-up?
 3. **Risk.** What's already live that this touches, and how do you switch it off?
 4. **Finish line.** What will you check to know it worked, and which edge case would embarrass you?
+
+**Reuse comes before building.** Go down this list and stop at the first one that works: skip it, use what the project already has, use something well kept that others maintain, adapt one of those, write it new. Look before asking: search the repo and name what you found. An agent writes a fresh copy faster than it looks for the old one, so "I didn't find anything" needs to say where it looked. Reuse has a limit too. If the existing piece needs a pile of new options to fit, a small separate one is cheaper.
 
 Start with what they've already told you and what the repo shows. Say it back in one line each. Then ask only for the missing answer that could change the approach most, and let them write it. If all four are there, say "go" and get out of the way.
 
@@ -88,7 +90,7 @@ Watch for going too deep. The signs: a third round in the same corner, polishing
 - **Test before every commit.** The depth follows the risk: a glance for a wording change, real checks for anything that touches data, money or other people.
 - **Don't let the agent mark its own homework.** If it wrote the code and the tests, passing means it agrees with itself. Check against something it didn't write: a real example, a hand calculation, the running thing, a person who wasn't there.
 - **Read the diff and delete.** The best models still write slop: helpers used once, options nobody asked for, guards against things that can't happen. Ask what breaks if each piece goes. If nothing does, cut it.
-- **Reuse before adding.** Look for the existing component, function or rule first.
+- **Check for twins.** Did this round write something the project already had? Keep one and delete the other.
 - **Refactor on evidence, not on a schedule.** Do it when the same code shows up a third time, or when it blocks the next change. Give it its own commit.
 - **Add a rule when a mistake repeats.** Once is an accident, twice is a missing constraint. Remove a rule when nobody can say what it prevents.
 
