@@ -1,0 +1,52 @@
+# Grill the why
+
+**Your AI agrees with you too much. This skill makes it push back.**
+
+[中文说明](README.zh-CN.md)
+
+Give it a plan, an opinion or a chat log. It picks out the claims that won't hold, says why, then asks you one question at a time until the goal, the scope and the finish line are concrete.
+
+```bash
+npx skills add ShayChen817/grill-the-why
+```
+
+Or copy `skills/grill-the-why` into `~/.claude/skills/`, or wherever your agent keeps its skills. It's one Markdown file, with no scripts and no keys.
+
+## What it does
+
+> **You:** Testing matters most. And AI does in five minutes what took a team days.
+>
+> **It:** Wrong order on the first one. If the direction is wrong, a green test suite is still wasted work. The second is exaggerated. Writing code got faster. Alignment and review didn't, so the bottleneck moved into your head. First question: who needs this, and what happens if nobody builds it?
+
+*An illustration of the style. Your model will word it differently.*
+
+- **It stops you before you build.** Goal, approach, risk, finish line, one sentence each. A sentence you can't write is your next piece of work.
+- **It's sharp.** "Three days of code, to find out whether they like the layout?"
+- **You answer first.** It holds back its own answer until you've tried.
+- **It has to be fair.** No invented objections. If your plan is sound, it says so and stops.
+- **You can say "grill back".** Then it has to defend its own advice.
+- **You can say "just build it".** It will, with the unanswered question left at the top.
+
+## The three deeper questions
+
+Most plans fail on ordinary questions. When those run out, it borrows one of these.
+
+| Question | From | Use it on |
+| --- | --- | --- |
+| **Did it have to happen?** Which conditions had to meet, and which will be missing next time? | Late Althusser, the encounter | "It worked because we're good" |
+| **What stops being yours?** Which part could you still do or judge without the tool? | Stiegler, the *pharmakon* | "AI did it in five minutes" |
+| **Who are you assuming can't?** What did they see that you didn't? | Rancière, equality of intelligence | "Users just don't get it" |
+
+Rancière studied under Althusser and broke with him, so don't expect the three to agree. The third is also aimed at mentors, this one included.
+
+The examples in the skill are ours. None of them is a quotation. To read the originals:
+
+- Louis Althusser, "The Underground Current of the Materialism of the Encounter", in *Philosophy of the Encounter: Later Writings, 1978–87*, trans. G. M. Goshgarian (Verso, 2006)
+- Bernard Stiegler, *What Makes Life Worth Living: On Pharmacology*, trans. Daniel Ross (Polity, 2013)
+- Jacques Rancière, *The Ignorant Schoolmaster: Five Lessons in Intellectual Emancipation*, trans. Kristin Ross (Stanford, 1991)
+
+## Thanks
+
+The one-question-at-a-time interview was made popular by Matt Pocock's [grill-me](https://github.com/mattpocock/skills). Use his for a pure interview about a design. This one challenges your claims first, and the text is written from scratch.
+
+Apache-2.0
